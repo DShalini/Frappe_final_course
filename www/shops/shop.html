@@ -1,0 +1,19 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<link rel="stylesheet" href="/assets/airplane_mode/css/shops.css">
+
+<h1>{{ shop.name1 }}</h1>
+
+<p><strong>Shop Number:</strong> {{ shop.shop_number }}</p>
+<p><strong>Area:</strong> {{ shop.area }} sq ft</p>
+<p><strong>Type:</strong> {{ shop.shop_type }}</p>
+<p><strong>Status:</strong> {{ shop.select }}</p>
+
+<hr>
+
+<a href="/shop-interest?shop={{ shop.name }}" class="btn btn-primary">
+    Interested? Submit your details
+</a>
+
+{% endblock %}

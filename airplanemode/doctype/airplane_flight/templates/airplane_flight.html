@@ -1,0 +1,34 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<section>
+    <h4>{{ title }}</h4><br>
+
+    <h5>Flight Details</h5>
+    <ul>
+        <li>Airline : {{ (doc.title or doc.name).split('-')[0] }}</li>
+        <li>{{ doc.source_airport_code }} → {{ doc.destination_airport_code }}</li>
+        <li>{{ doc.date_of_departure }}</li>
+
+        <!-- FIXED: duration_of_flight → duration -->
+        <li>Duration : {{ frappe.utils.format_duration(doc.duration) }}</li>
+    </ul>
+
+    {% set tickets = frappe.get_all(
+        "Airplane Ticket",
+        filters={"flight": doc.name},
+        fields=["name", "flight_price"],
+        limit=1
+    ) %}
+    {% if tickets %}
+        {% set flight_price = tickets[0].flight_price %}
+    {% else %}
+        {% set flight_price = "" %}
+    {% endif %}
+
+    <a class="btn btn-primary btn-sm primary-action"
+       href="/book-flight-ticket-web-form/new?flight={{ doc.name }}&flight_price={{ flight_price }}">
+       Book Flight
+    </a>
+</section>
+{% endblock %}

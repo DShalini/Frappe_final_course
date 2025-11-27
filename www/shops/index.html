@@ -1,0 +1,18 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<link rel="stylesheet" href="/assets/airplane_mode/css/shops.css">
+
+<h1>Available Shops</h1>
+<div class="shop-list">
+    {% for shop in shops %}
+        <div class="shop-card">
+            <h3>{{ shop.name1 }}</h3>
+            <p>Shop Number: {{ shop.shop_number }}</p>
+            <p>Type: {{ shop.shop_type }}</p>
+            <a href="/shops/{{ shop.name }}">View Details</a>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

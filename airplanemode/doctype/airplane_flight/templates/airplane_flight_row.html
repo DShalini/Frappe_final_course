@@ -1,0 +1,23 @@
+<div>
+    <section class="result">
+        <h5 class="ellipsis title-text">{{ (doc.airplane).split('-')[0] }}</h5>
+
+        <div class="list-row-container">
+            {{ doc.source_airport_code }} → {{ doc.destination_airport_code }}
+        </div>
+
+        <div class="list-row-container">
+            {{ frappe.utils.format_date(doc.date_of_departure, "d MMM, YYYY") }}
+            | {{ doc.time_of_departure }}
+
+            <!-- FIXED: duration_of_flight → duration -->
+            | {{ frappe.utils.format_duration(doc.duration) }}
+        </div>
+
+        <br>
+        <a class="btn btn-primary btn-sm primary-action" href="{{ doc.route }}">
+            View Flight
+        </a>
+        <hr>
+    </section>
+</div>

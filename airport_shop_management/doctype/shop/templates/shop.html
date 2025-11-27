@@ -1,0 +1,10 @@
+<!-- shop.html -->
+<h1>{{ doc.name1 }}</h1>
+<p>Shop Number: {{ doc.shop_number }}</p>
+<p>Status: {{ doc.select }}</p>
+<p>Area: {{ doc.area }} sq. ft</p>
+<p>Type: {{ doc.shop_type }}</p>
+
+{% if doc.select == "Available" %}
+    <a href="/shop-lead/new?shop={{ doc.name }}" class="btn btn-primary">Express Interest</a>
+{% endif %}
